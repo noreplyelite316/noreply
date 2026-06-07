@@ -546,8 +546,8 @@ function ProdutoDialog({ open, onOpenChange, produto, categorias, onSaved }: { o
           </div>
         </div>
         <DialogFooter>
-          <Button variant="outline" className="border-slate-700 bg-transparent text-slate-200 hover:bg-slate-800" onClick={() => onOpenChange(false)}>Cancelar</Button>
-          <Button onClick={save} disabled={saving} className="bg-indigo-500 text-white hover:bg-indigo-400">{saving ? <Loader2 className="size-4 animate-spin" /> : "Salvar"}</Button>
+          <Button type="button" variant="outline" className="border-slate-700 bg-transparent text-slate-200 hover:bg-slate-800" onClick={() => onOpenChange(false)}>Cancelar</Button>
+          <Button type="button" onClick={save} disabled={saving} className="bg-indigo-500 text-white hover:bg-indigo-400">{saving ? <Loader2 className="size-4 animate-spin" /> : "Salvar"}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

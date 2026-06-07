@@ -130,8 +130,8 @@ function CategoriaDialog({ open, onOpenChange, value, onSaved }: { open: boolean
           <div><Label>Ordem</Label><Input type="number" value={form.ordem} onChange={(e) => setForm({ ...form, ordem: Number(e.target.value) })} /></div>
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
-          <Button onClick={save} disabled={saving} className="bg-gold text-gold-foreground hover:bg-gold/90">{saving ? <Loader2 className="size-4 animate-spin" /> : "Salvar"}</Button>
+          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
+          <Button type="button" onClick={save} disabled={saving} className="bg-gold text-gold-foreground hover:bg-gold/90">{saving ? <Loader2 className="size-4 animate-spin" /> : "Salvar"}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
