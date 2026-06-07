@@ -284,32 +284,63 @@ function ProdutoDialog({ open, onOpenChange, produto, categorias, onSaved }: { o
         imagem_url: form.imagem_url ?? form.imagem_principal,
       };
       let produtoId = form.id;
-      if (produtoId) {
-        const { error } = await withTimeout(
-          supabase.from("produtos").update(payload).eq("id", produtoId),
-          "A atualização do produto",
-        );
-        if (error) {
-          console.error("[produtos] update", error);
-          toast.error(`Falha ao atualizar: ${error.message}`);
-          return;
+      let responseResult: any = null;
+      const enabledVariants = variantes.filter((v) => v.enabled).map((v) => ({ comprimento: v.comprimento, estoque: Number(v.estoque) }));
+
+      try {
+        const response = await fetch("/api/admin/produtos", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            produtoId,
+            ...payload,
+            variantes: enabledVariants,
+          }),
+        });
+
+        responseResult = await response.json();
+        if (!response.ok || !responseResult.ok) {
+          throw new Error(responseResult?.message ?? "Falha ao salvar o produto no servidor.");
         }
-      } else {
-        const { data, error } = await withTimeout(
-          supabase.from("produtos").insert(payload).select("id").single(),
-          "O cadastro do produto",
-        );
-        if (error || !data) {
-          console.error("[produtos] insert", error);
-          const msg = error?.message ?? "Erro desconhecido ao cadastrar.";
-          if ((error as any)?.code === "23505") {
-            toast.error("Já existe um produto com esse slug ou SKU. Altere e tente novamente.");
-          } else {
-            toast.error(`Falha ao cadastrar: ${msg}`);
+
+        produtoId = responseResult.produtoId;
+      } catch (err: any) {
+        console.warn("[produtos] server save failed, trying direct client save", err);
+
+        if (produtoId) {
+          const { error } = await withTimeout(
+            supabase.from("produtos").update(payload).eq("id", produtoId),
+            "A atualização do produto",
+          );
+          if (error) {
+            console.error("[produtos] direct update", error);
+            toast.error(`Falha ao atualizar: ${error.message}`);
+            return;
           }
-          return;
+        } else {
+          const { data, error } = await withTimeout(
+            supabase.from("produtos").insert(payload).select("id").single(),
+            "O cadastro do produto",
+          );
+          if (error || !data) {
+            console.error("[produtos] direct insert", error);
+            const msg = error?.message ?? "Erro desconhecido ao cadastrar.";
+            if ((error as any)?.code === "23505") {
+              toast.error("Já existe um produto com esse slug ou SKU. Altere e tente novamente.");
+            } else {
+              toast.error(`Falha ao cadastrar: ${msg}`);
+            }
+            return;
+          }
+          produtoId = data.id;
         }
-        produtoId = data.id;
+      }
+
+      if (!produtoId) {
+        toast.error("Falha ao obter ID do produto após salvar.");
+        return;
       }
 
       const uploadedUrls: string[] = [];
