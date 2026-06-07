@@ -13,6 +13,10 @@ export const Route = createFileRoute("/api/admin/produtos")({
       OPTIONS: async () => new Response(null, { status: 204, headers: CORS }),
       POST: async ({ request }) => {
         try {
+          if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+            return new Response(JSON.stringify({ ok: false, message: "Missing SUPABASE_SERVICE_ROLE_KEY in environment." }), { status: 500, headers: { "Content-Type": "application/json", ...CORS } });
+          }
+
           const body = await request.json();
           const produtoId = String(body.produtoId || "");
           const nome = String(body.nome || "").trim();
