@@ -1,0 +1,281 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================================
+   ELITE316 / PLATINUM 316L — Industrial Luxury Design System
+   Dark texturizado · Cinza Platina · Dourado Velho
+   ========================================================= */
+
+@theme inline {
+  --font-display: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", "Helvetica Neue", system-ui, sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-platinum: var(--platinum);
+  --color-graphite: var(--graphite);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Core dark theme */
+  --background: oklch(0.13 0.005 270);
+  --foreground: oklch(0.96 0.005 90);
+
+  --card: oklch(0.17 0.006 270);
+  --card-foreground: oklch(0.96 0.005 90);
+
+  --popover: oklch(0.15 0.006 270);
+  --popover-foreground: oklch(0.96 0.005 90);
+
+  /* Primary = platinum white */
+  --primary: oklch(0.92 0.005 90);
+  --primary-foreground: oklch(0.13 0.005 270);
+
+  --secondary: oklch(0.22 0.006 270);
+  --secondary-foreground: oklch(0.92 0.005 90);
+
+  --muted: oklch(0.20 0.006 270);
+  --muted-foreground: oklch(0.66 0.012 90);
+
+  --accent: oklch(0.25 0.008 270);
+  --accent-foreground: oklch(0.96 0.005 90);
+
+  --destructive: oklch(0.58 0.22 25);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --success: oklch(0.65 0.15 145);
+  --warning: oklch(0.78 0.16 75);
+  --info: oklch(0.65 0.13 235);
+
+  --border: oklch(0.27 0.006 270);
+  --input: oklch(0.22 0.006 270);
+  --ring: oklch(0.75 0.10 80);
+
+  /* Brand */
+  --gold: oklch(0.74 0.12 80);            /* Dourado Velho */
+  --gold-foreground: oklch(0.13 0.005 270);
+  --platinum: oklch(0.82 0.005 90);       /* Cinza Platina */
+  --graphite: oklch(0.20 0.006 270);
+
+  --chart-1: oklch(0.74 0.12 80);
+  --chart-2: oklch(0.82 0.005 90);
+  --chart-3: oklch(0.65 0.15 145);
+  --chart-4: oklch(0.65 0.13 235);
+  --chart-5: oklch(0.58 0.22 25);
+
+  --sidebar: oklch(0.10 0.005 270);
+  --sidebar-foreground: oklch(0.92 0.005 90);
+  --sidebar-primary: oklch(0.74 0.12 80);
+  --sidebar-primary-foreground: oklch(0.13 0.005 270);
+  --sidebar-accent: oklch(0.18 0.006 270);
+  --sidebar-accent-foreground: oklch(0.96 0.005 90);
+  --sidebar-border: oklch(0.22 0.006 270);
+  --sidebar-ring: oklch(0.74 0.12 80);
+
+  /* Gradients & shadows */
+  --gradient-hero: linear-gradient(135deg, oklch(0.10 0.005 270) 0%, oklch(0.17 0.006 270) 60%, oklch(0.22 0.008 270) 100%);
+  --gradient-gold: linear-gradient(135deg, oklch(0.78 0.13 82) 0%, oklch(0.68 0.13 75) 100%);
+  --shadow-elegant: 0 20px 60px -20px oklch(0 0 0 / 0.6);
+  --shadow-gold: 0 10px 40px -10px oklch(0.74 0.12 80 / 0.35);
+}
+
+.dark {
+  /* same — site is always dark */
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { color-scheme: dark; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    /* subtle texture */
+    background-image:
+      radial-gradient(at 30% 10%, oklch(0.20 0.006 270 / 0.6) 0, transparent 50%),
+      radial-gradient(at 80% 80%, oklch(0.18 0.008 270 / 0.5) 0, transparent 50%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  .text-gold { color: var(--gold); }
+  .bg-gold { background-color: var(--gold); }
+  .border-gold { border-color: var(--gold); }
+  .bg-gradient-hero { background-image: var(--gradient-hero); }
+  .bg-gradient-gold { background-image: var(--gradient-gold); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .text-platinum { color: var(--platinum); }
+  .bg-texture-dark {
+    background-color: var(--background);
+    background-image:
+      linear-gradient(135deg, transparent 49%, oklch(1 0 0 / 0.015) 50%, transparent 51%),
+      linear-gradient(45deg, transparent 49%, oklch(1 0 0 / 0.015) 50%, transparent 51%);
+    background-size: 6px 6px;
+  }
+  .transition-luxury {
+    transition: all 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* Glow effect for buttons */
+  .glow-gold {
+    transition: box-shadow 350ms cubic-bezier(0.4, 0, 0.2, 1), opacity 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .glow-gold:hover {
+    box-shadow: 0 0 15px oklch(0.74 0.12 80 / 0.5), 0 0 30px oklch(0.74 0.12 80 / 0.25);
+  }
+  /* Card glass + reflection */
+  .card-glass {
+    position: relative;
+    overflow: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: inset 0 18px 40px -20px rgba(0,0,0,0.7), 0 8px 30px -12px rgba(0,0,0,0.6);
+    border-radius: 0.375rem; /* rounded-md
+    */
+  }
+  .image-wrap { position: relative; width: 100%; height: 100%; display: block; }
+  .image-wrap .main-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .image-wrap .reflect {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -12%;
+    height: 40%;
+    transform: translateY(100%) scaleY(-1);
+    opacity: 0.28;
+    filter: blur(1px) brightness(0.7) saturate(0.9);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.65), rgba(0,0,0,0.15));
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.65), rgba(0,0,0,0.15));
+    pointer-events: none;
+  }
+  /* Reflection variants */
+  .reflect-subtle { opacity: 0.18; bottom: -8%; height: 30%; filter: blur(0.6px) brightness(0.75) saturate(0.9); }
+  .reflect-strong { opacity: 0.42; bottom: -18%; height: 52%; filter: blur(1.6px) brightness(0.65) saturate(0.95); }
+  .reflect-tall { height: 60%; bottom: -22%; }
+  .reflect-short { height: 24%; bottom: -6%; }
+
+  /* Mobile categories panel animation */
+  .mobile-cats-panel {
+    opacity: 0;
+    transform: translateY(8px) scale(0.995);
+    transition: opacity 260ms cubic-bezier(.2,.9,.2,1), transform 260ms cubic-bezier(.2,.9,.2,1);
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .mobile-cats-panel.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  /* Icon press feedback in bottom nav */
+  .mobile-bottom-icon:active { transform: translateY(2px) scale(0.98); }
+
+  /* Product image hover zoom */
+  .product-zoom-container { overflow: hidden; }
+  .product-img-zoom {
+    transition: transform 500ms ease;
+    transform: scale(1);
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  .product-zoom-container:hover .product-img-zoom {
+    transform: scale(1.15);
+  }
+  .product-zoom-container.touch-zoom .product-img-zoom {
+    transform: scale(1.15);
+  }
+  /* Elegant product badge: black glass with thin gold border and fine gold text */
+  .card-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 30;
+    background: rgba(0,0,0,0.6);
+    border: 0.9px solid rgba(255, 215, 0, 0.14); /* finer gold border */
+    color: var(--gold);
+    padding: 3px 7px;
+    font-size: 9px;
+    line-height: 1;
+    border-radius: 6px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px) saturate(120%);
+    -webkit-backdrop-filter: blur(4px) saturate(120%);
+  }
+  /* subtle dark fade at base to mimic black glass */
+  .card-glass:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22%;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+    pointer-events: none;
+  }
+}
+
+/* Embla carousel basics */
+.embla__viewport { overflow: hidden; }
+.embla__container { display: flex; }
+.embla__slide { flex: 0 0 100%; min-width: 0; }
+
+/* Hide any third-party "Edit with Lovable" / platform watermark badge on the live site */
+#lovable-badge,
+a#lovable-badge,
+[id^="lovable-badge"],
+[class*="lovable-badge"],
+[data-lovable-badge],
+a[href*="lovable.dev"][target="_blank"][rel*="noopener"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
