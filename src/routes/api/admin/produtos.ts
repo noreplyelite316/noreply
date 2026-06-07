@@ -13,8 +13,9 @@ export const Route = createFileRoute("/api/admin/produtos")({
       OPTIONS: async () => new Response(null, { status: 204, headers: CORS }),
       POST: async ({ request }) => {
         try {
-          if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
-            return new Response(JSON.stringify({ ok: false, message: "Missing SUPABASE_SERVICE_ROLE_KEY in environment." }), { status: 500, headers: { "Content-Type": "application/json", ...CORS } });
+          const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_SERVICE_ROLE_KEY;
+          if (!SUPABASE_SERVICE_ROLE_KEY) {
+            return new Response(JSON.stringify({ ok: false, message: "Missing Supabase service role key in environment. Add SUPABASE_SERVICE_ROLE_KEY or VITE_SUPABASE_SERVICE_ROLE_KEY." }), { status: 500, headers: { "Content-Type": "application/json", ...CORS } });
           }
 
           const body = await request.json();

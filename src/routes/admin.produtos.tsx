@@ -16,9 +16,6 @@ import { brl } from "@/lib/format";
 export const Route = createFileRoute("/admin/produtos")({ component: AdminProdutos });
 
 const COMPRIMENTOS = ["50cm", "55cm", "60cm", "65cm", "70cm", "75cm", "80cm"];
-const MAX_IMAGES = 3;
-
-const isValidImageCount = (count: number) => count === 1 || count === 3;
 
 async function withTimeout<T>(promise: PromiseLike<T>, label: string, ms = 30000): Promise<T> {
   let timeoutId: ReturnType<typeof setTimeout> | undefined;
@@ -243,32 +240,20 @@ function ProdutoDialog({ open, onOpenChange, produto, categorias, onSaved }: { o
 
   const handleFiles = useCallback((list: FileList | File[]) => {
     const arr = Array.from(list).filter((f) => f.type.startsWith("image/"));
-    const remaining = MAX_IMAGES - existingImages.length - files.length;
-
-    if (remaining <= 0) {
-      toast.error("Máximo de 3 imagens.");
-      return;
-    }
 
     if (arr.length === 0) {
       toast.error("Selecione arquivos de imagem válidos.");
       return;
     }
 
-    if (arr.length > remaining) {
-      toast.error(`Você pode adicionar apenas mais ${remaining} imagem(ns).`);
-    }
-
-    setFiles((prev) => [...prev, ...arr.slice(0, remaining)]);
-  }, [existingImages.length, files.length]);
+    setFiles((prev) => [...prev, ...arr]);
+  }, []);
 
   const save = async () => {
     if (saving) return;
     if (!form.nome.trim()) return toast.error("Nome obrigatório.");
     if (!form.categoria_id) return toast.error("Selecione uma categoria.");
     if (form.preco <= 0) return toast.error("Preço de venda inválido.");
-    const totalImgs = existingImages.length + files.length;
-    if (!isValidImageCount(totalImgs)) return toast.error("Envie 1 ou 3 imagens.");
 
     setSaving(true);
     try {
@@ -279,7 +264,6 @@ function ProdutoDialog({ open, onOpenChange, produto, categorias, onSaved }: { o
         preco_promocional: form.preco_promocional, preco_custo: form.preco_custo,
         categoria_id: form.categoria_id, sku, estoque_minimo: form.estoque_minimo,
         ativo: form.ativo, destaque: form.destaque, material: form.material,
-        badge: form.badge?.trim() || (/316/i.test(form.material) ? "AÇO LEGÍTIMO 316L" : null),
         imagem_principal: form.imagem_principal,
         imagem_url: form.imagem_url ?? form.imagem_principal,
       };
@@ -351,12 +335,12 @@ function ProdutoDialog({ open, onOpenChange, produto, categorias, onSaved }: { o
         // Try client-side upload first
         try {
           const { error: upErr } = await withTimeout(
-            supabase.storage.from("products").upload(path, file, { upsert: false, contentType: file.type }),
+            supabase.storage.from("produtos").upload(path, file, { upsert: false, contentType: file.type }),
             `O upload da imagem ${i + 1}`,
             45000,
           );
           if (upErr) throw upErr;
-          const { data: pub } = supabase.storage.from("products").getPublicUrl(path);
+          const { data: pub } = supabase.storage.from("produtos").getPublicUrl(path);
           uploadedUrls.push(pub.publicUrl);
         } catch (clientErr) {
           console.warn("[produtos] client upload failed, falling back to server upload", clientErr);

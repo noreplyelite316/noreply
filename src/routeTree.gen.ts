@@ -33,6 +33,7 @@ import { Route as AdminClientesRouteImport } from './routes/admin.clientes'
 import { Route as AdminCategoriasRouteImport } from './routes/admin.categorias'
 import { Route as ApiPublicAsaasWebhookRouteImport } from './routes/api/public/asaas-webhook'
 import { Route as ApiAdminUploadImageRouteImport } from './routes/api/admin/upload-image'
+import { Route as ApiAdminProdutosRouteImport } from './routes/api/admin/produtos'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 
 const VenezianaRoute = VenezianaRouteImport.update({
@@ -155,6 +156,11 @@ const ApiAdminUploadImageRoute = ApiAdminUploadImageRouteImport.update({
   path: '/api/admin/upload-image',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminProdutosRoute = ApiAdminProdutosRouteImport.update({
+  id: '/api/admin/produtos',
+  path: '/api/admin/produtos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailQueueProcessRoute =
   LovableEmailQueueProcessRouteImport.update({
     id: '/lovable/email/queue/process',
@@ -185,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/api/admin/produtos': typeof ApiAdminProdutosRoute
   '/api/admin/upload-image': typeof ApiAdminUploadImageRoute
   '/api/public/asaas-webhook': typeof ApiPublicAsaasWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -211,6 +218,7 @@ export interface FileRoutesByTo {
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/api/admin/produtos': typeof ApiAdminProdutosRoute
   '/api/admin/upload-image': typeof ApiAdminUploadImageRoute
   '/api/public/asaas-webhook': typeof ApiPublicAsaasWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -239,6 +247,7 @@ export interface FileRoutesById {
   '/institucional/$slug': typeof InstitucionalSlugRoute
   '/produto/$slug': typeof ProdutoSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/api/admin/produtos': typeof ApiAdminProdutosRoute
   '/api/admin/upload-image': typeof ApiAdminUploadImageRoute
   '/api/public/asaas-webhook': typeof ApiPublicAsaasWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
@@ -268,6 +277,7 @@ export interface FileRouteTypes {
     | '/institucional/$slug'
     | '/produto/$slug'
     | '/admin/'
+    | '/api/admin/produtos'
     | '/api/admin/upload-image'
     | '/api/public/asaas-webhook'
     | '/lovable/email/queue/process'
@@ -294,6 +304,7 @@ export interface FileRouteTypes {
     | '/institucional/$slug'
     | '/produto/$slug'
     | '/admin'
+    | '/api/admin/produtos'
     | '/api/admin/upload-image'
     | '/api/public/asaas-webhook'
     | '/lovable/email/queue/process'
@@ -321,6 +332,7 @@ export interface FileRouteTypes {
     | '/institucional/$slug'
     | '/produto/$slug'
     | '/admin/'
+    | '/api/admin/produtos'
     | '/api/admin/upload-image'
     | '/api/public/asaas-webhook'
     | '/lovable/email/queue/process'
@@ -341,6 +353,7 @@ export interface RootRouteChildren {
   CategoriaSlugRoute: typeof CategoriaSlugRoute
   InstitucionalSlugRoute: typeof InstitucionalSlugRoute
   ProdutoSlugRoute: typeof ProdutoSlugRoute
+  ApiAdminProdutosRoute: typeof ApiAdminProdutosRoute
   ApiAdminUploadImageRoute: typeof ApiAdminUploadImageRoute
   ApiPublicAsaasWebhookRoute: typeof ApiPublicAsaasWebhookRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
@@ -516,6 +529,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminUploadImageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/produtos': {
+      id: '/api/admin/produtos'
+      path: '/api/admin/produtos'
+      fullPath: '/api/admin/produtos'
+      preLoaderRoute: typeof ApiAdminProdutosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/queue/process': {
       id: '/lovable/email/queue/process'
       path: '/lovable/email/queue/process'
@@ -565,6 +585,7 @@ const rootRouteChildren: RootRouteChildren = {
   CategoriaSlugRoute: CategoriaSlugRoute,
   InstitucionalSlugRoute: InstitucionalSlugRoute,
   ProdutoSlugRoute: ProdutoSlugRoute,
+  ApiAdminProdutosRoute: ApiAdminProdutosRoute,
   ApiAdminUploadImageRoute: ApiAdminUploadImageRoute,
   ApiPublicAsaasWebhookRoute: ApiPublicAsaasWebhookRoute,
   LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,

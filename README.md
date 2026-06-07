@@ -11,7 +11,7 @@ Adicione as seguintes secrets no GitHub:
 - `SUPABASE_ACCESS_TOKEN` — token de acesso do Supabase CLI
 - `SUPABASE_PROJECT_REF` — referência do projeto Supabase
 - `SUPABASE_URL` — URL do Supabase
-- `SUPABASE_SERVICE_ROLE_KEY` — chave de serviço do Supabase
+- `SUPABASE_SERVICE_ROLE_KEY` — chave de serviço do Supabase (necessária para rotas admin e uploads server-side)
 - `VITE_SUPABASE_URL` — URL do Supabase para o front-end
 - `VITE_SUPABASE_PUBLISHABLE_KEY` — chave pública do Supabase para o front-end
 
