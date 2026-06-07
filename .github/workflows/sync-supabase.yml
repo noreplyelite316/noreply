@@ -1,0 +1,48 @@
+name: Sincronização Automática Supabase
+
+on:
+  push:
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/sync-supabase.yml'
+  schedule:
+    # Sincroniza a cada 30 minutos
+    - cron: '*/30 * * * *'
+  workflow_dispatch: # Permite disparar manualmente
+
+jobs:
+  sync-supabase:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configurar Git
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+
+      - name: Verificar mudanças no Supabase
+        id: check_changes
+        run: |
+          if git diff --quiet HEAD -- supabase/ 2>/dev/null; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Fazer commit e push das mudanças
+        if: steps.check_changes.outputs.has_changes == 'true'
+        run: |
+          git add supabase/
+          git commit -m "🔄 Sincronização automática Supabase [$(date +'%d/%m/%Y %H:%M:%S')]"
+          git push origin ${{ github.ref }}
+
+      - name: Verificar status
+        run: |
+          echo "✅ Sincronização concluída"
+          git status
